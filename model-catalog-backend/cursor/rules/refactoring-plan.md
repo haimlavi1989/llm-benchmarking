@@ -4,8 +4,9 @@
 Documentation showed `benchmark_configs` table but code didn't implement it.
 Caused confusion - now implementing as documented.
 
-**Key Issue:** Matrix generation in Argo workflow creates 9,000+ configs as JSON,
-exceeding Argo's 1MB output limit. Solution: Store matrix in database instead.
+**Key Issue:** Matrix generation in Argo workflow creates 2,880 configs as JSON
+(~400KB step output), which grows toward Argo's output size limit with each new
+matrix dimension. Solution: Store matrix in database instead.
 
 ## Phase 0: Pre-Migration Setup (1h)
 
@@ -99,7 +100,7 @@ SELECT COUNT(*) FROM use_case_taxonomy;     -- ~10
 
 ### 3.1 Create Matrix Population Script
 - File: `scripts/workflows/populate_matrix.py`
-- Generates: 9,000+ benchmark_configs for a model_version
+- Generates: 180 benchmark_configs per compatible hardware config for a model_version
 - Cartesian product: hardware × framework × workload × batch_size × sequence_length
 - Priority assignment: chatbot + batch_size=1 gets highest priority
 

@@ -6,7 +6,7 @@
 graph TB
     subgraph "Pipeline Initiation"
         Trigger[Pipeline Trigger<br/>Manual/Scheduled]
-        ConfigGen[Configuration Generator<br/>9,000+ Configs]
+        ConfigGen[Configuration Generator<br/>2,880 Configs]
         Queue[Job Queue<br/>Priority-based]
     end
     
@@ -194,7 +194,7 @@ graph TB
     end
     
     subgraph "Configuration Matrix"
-        Matrix[Total Configurations<br/>9,000+ Combinations]
+        Matrix[Total Configurations<br/>2,880 Combinations]
         Validation[Configuration Validation<br/>Compatibility Check]
         Priority[Priority Assignment<br/>Critical Path First]
         Queue[Job Queue<br/>Batch Processing]

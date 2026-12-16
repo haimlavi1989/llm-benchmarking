@@ -52,7 +52,7 @@ spec:
       resources:
         requests:
           storage: 10Gi
-      # WARNING: 10Gi might be insufficient for 9000+ configs and results - calculate actual size needed
+      # WARNING: 10Gi might be insufficient for 2,880 configs and results - calculate actual size needed
 
   # Pipeline steps
   templates:
@@ -68,7 +68,7 @@ spec:
           - name: model-name
             value: "{{workflow.parameters.model-name}}"
     
-    # Step 2: Generate test matrix (9,000+ configs)
+    # Step 2: Generate test matrix (2,880 configs)
     - - name: generate-matrix
         template: generate-matrix-step
         arguments:
@@ -96,7 +96,7 @@ spec:
           - name: config-batch
             value: "{{item}}"
         withParam: "{{steps.split-batches.outputs.result}}"
-        # WARNING: Generates 90 parallel pods (9000 configs / batch-size 100) - verify cluster has capacity
+        # WARNING: Generates 29 parallel pods (2,880 configs / batch-size 100) - verify cluster has capacity
     
     # Step 5: Aggregate results
     - - name: aggregate-results
@@ -132,13 +132,13 @@ spec:
       - name: quantization
     script:
       image: python:3.11-slim
-      # Generates 4*4*3*3*5*6 = 4,320 configs - multiplied by model variations
+      # Generates 4*4*3*3*5*4 = 2,880 configs per model
       
       command: [python]
       source: |
         import json
         
-        # Generate 9,000+ configuration combinations
+        # Generate 2,880 configuration combinations
         hardware_configs = ['L4', 'A100-40GB', 'A100-80GB', 'H100']
         gpu_counts = [1, 2, 4, 8]
         frameworks = ['vLLM', 'TGI', 'LMDeploy']

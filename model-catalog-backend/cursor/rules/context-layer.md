@@ -76,7 +76,7 @@ Successfully implemented `benchmark_configs` table for database-driven workflow 
 
 #### 2. Workflow Flow
 ```
-1. populate_matrix.py → Creates 1,800-9,000 configs
+1. populate_matrix.py → Creates 180 configs per compatible hardware config
 2. Argo workflow → Fetches batches via API
 3. Worker pods → Run benchmarks in parallel
 4. Update status → Mark completed/failed
