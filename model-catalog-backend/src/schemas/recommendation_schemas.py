@@ -98,7 +98,7 @@ class ModelCardResponse(BaseModel):
         json_schema_extra={
             "example": {
                 "model_id": "123e4567-e89b-12d3-a456-426614174000",
-                "model_name": "Llama-3.1-7B",
+                "model_name": "Llama-2-7B",
                 "architecture": "llama",
                 "parameters": 7_000_000_000,
                 "quantization": "fp16",
@@ -138,7 +138,7 @@ class RecommendationResponse(BaseModel):
                 "recommendations": [
                     {
                         "model_id": "123e4567-e89b-12d3-a456-426614174000",
-                        "model_name": "Llama-3.1-7B",
+                        "model_name": "Llama-2-7B",
                         "architecture": "llama",
                         "parameters": 7_000_000_000,
                         "quantization": "fp16",

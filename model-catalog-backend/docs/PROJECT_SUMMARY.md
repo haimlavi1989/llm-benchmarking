@@ -8,7 +8,7 @@ The LLM Benchmarking Platform is a comprehensive system designed for large-scale
 
 1. **Large-Scale Performance Testing**: Comprehensive benchmarking across multiple dimensions
 2. **Accurate Model Catalog**: Up-to-date performance data for informed decision making
-3. **Cost Optimization**: 60-90% savings through spot instance utilization
+3. **Cost Optimization**: Spot instance support (providers advertise spot discounts of up to ~90% vs on-demand; not measured in this project)
 4. **Multi-Criteria Optimization**: TOPSIS and Pareto algorithms for model selection
 5. **Real-time Recommendations**: Sub-100ms API responses with intelligent caching
 
@@ -18,7 +18,7 @@ The LLM Benchmarking Platform is a comprehensive system designed for large-scale
 
 | Dimension             | Examples                         | Description                           |
 |-----------------------|----------------------------------|---------------------------------------|
-| **Models & Versions** | GPT-4, Claude, Llama 3.1         | Different versions of language models |
+| **Models & Versions** | Llama 3.1, Mistral, Qwen2.5      | Open-weight language models and versions |
 | **Hardware Configs**  | L4, A100-80GB, H100              | GPU types and counts (1, 2, 4, 8)     |
 | **Frameworks**        | vLLM, TGI, LMDeploy              | Different inference engines           |
 | **Quantization**      | FP16, INT8, INT4                 | Numerical precision levels            |
@@ -40,7 +40,7 @@ The LLM Benchmarking Platform is a comprehensive system designed for large-scale
 - **Cache Hit Ratio**: > 80%
 - **Throughput**: 1,000-2,000 queries/hour
 - **Batch Processing**: Hours/days for 9,000+ configurations
-- **Spot Instance Utilization**: 60-90% cost savings
+- **Spot Instance Utilization**: Prefer spot capacity where available
 
 ## Pipeline Stages
 
@@ -58,13 +58,13 @@ The LLM Benchmarking Platform is a comprehensive system designed for large-scale
 - **Quantization Support**: FP16, INT8, INT4 precision levels
 - **Comprehensive Metrics**: TTFT, TPOT, throughput, accuracy tracking
 - **Automated Pipeline**: Argo Workflows with checkpoint/resume
-- **Spot Instance Management**: 60-90% cost savings with automatic recovery
+- **Spot Instance Management**: Spot capacity with automatic recovery
 - **Monitoring**: Prometheus/Grafana with DCGM GPU metrics
 
 ## Database Schema
 
 ### Core Entities
-- **MODELS**: Base model information (GPT-4, Claude, Llama 3.1, etc.)
+- **MODELS**: Base model information (open-weight models such as Llama 3.1, Mistral, Qwen2.5)
 - **MODEL_VERSIONS**: Specific quantizations (FP16, INT8, INT4) and formats
 - **HARDWARE_CONFIGS**: GPU configurations (L4, A100-80GB, H100) with pricing
 - **INFERENCE_FRAMEWORKS**: vLLM, TGI, LMDeploy framework capabilities
@@ -107,7 +107,7 @@ The LLM Benchmarking Platform is a comprehensive system designed for large-scale
 
 1. **Scalability**: Handle 90,000+ benchmark configurations efficiently
 2. **Performance**: Maintain sub-100ms API responses with >80% cache hit ratio
-3. **Cost Efficiency**: Achieve 60-90% savings through spot instance utilization
+3. **Cost Efficiency**: Lower GPU cost by running on spot capacity where available
 4. **Reliability**: Fault-tolerant pipeline with automatic recovery
 5. **Accuracy**: Comprehensive model recommendations based on multi-criteria optimization
 

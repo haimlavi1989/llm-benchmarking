@@ -134,7 +134,7 @@ graph LR
 ```mermaid
 graph TB
     subgraph "Compute Optimization"
-        Spot[Spot Instances<br/>60-90% Savings]
+        Spot[Spot Instances<br/>Lower GPU cost]
         AutoScale[Auto Scaling<br/>Resource Efficiency]
         Reserved[Reserved Instances<br/>Long-term Savings]
     end

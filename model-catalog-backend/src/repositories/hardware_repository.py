@@ -100,7 +100,7 @@ class HardwareRepository(BaseRepository[HardwareConfig]):
             select(HardwareConfig)
             .where(and_(*conditions))
             .order_by(
-                desc(HardwareConfig.spot_available),  # Spot instances first (60-90% savings)
+                desc(HardwareConfig.spot_available),  # Spot instances first (cheaper than on-demand)
                 asc(HardwareConfig.cost_per_hour_usd),  # Then by cost
                 asc(HardwareConfig.total_vram_gb)  # Then by VRAM (smallest sufficient)
             )

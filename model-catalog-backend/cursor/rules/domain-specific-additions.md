@@ -14,7 +14,7 @@ Add your specific domain rules here:
 - No PHI in logs or error messages
 
 ## [Your Domain: AI Model Benchmarking & Cataloging]
-- Cost & Reliability: Must use Spot Instances (GPU subscription) to achieve 60-90% cost savings
+- Cost & Reliability: Must use Spot Instances (GPU subscription) to reduce GPU cost
 - Preemption Handling: Implement Checkpoint/Resume mechanism using Argo Workflows and Node Termination Handler to handle Spot Instance evictions automatically and fault-tolerantly
 - Benchmarking Integrity: No GPU sharing/MIG during benchmark runs to ensure consistent and deterministic performance measurements
 - Data Freshness Strategy: System operates in Batch processing model (benchmark runs take hours/days), not real-time. Use Smart Caching and Materialized Views to maintain optimal data freshness for decisions

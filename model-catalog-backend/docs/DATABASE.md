@@ -140,7 +140,7 @@ erDiagram
 The database schema is designed around the core entities that support the LLM benchmarking platform with large-scale performance testing across 9,000+ configurations per model:
 
 #### **Core Entities**
-- **MODELS**: Base model information (GPT-4, Claude, Llama 3.1, etc.)
+- **MODELS**: Base model information (open-weight models such as Llama 3.1, Mistral, Qwen2.5)
 - **MODEL_VERSIONS**: Specific quantizations (FP16, INT8, INT4) and formats
 - **HARDWARE_CONFIGS**: GPU configurations (L4, A100-80GB, H100) with pricing
 - **INFERENCE_FRAMEWORKS**: vLLM, TGI, LMDeploy framework capabilities
@@ -442,9 +442,9 @@ WHERE status = 'running' AND started_at < NOW() - INTERVAL '2 hours';
 
 | Model | Hardware Configs | Total Configs | Estimated Runtime (50 parallel pods) |
 |-------|-----------------|---------------|--------------------------------------|
-| Llama 3.1 7B | 8 | 1,440 | ~30 minutes |
-| Llama 3.1 13B | 6 | 1,080 | ~22 minutes |
-| Llama 3.1 70B | 3 | 540 | ~11 minutes |
+| Llama 2 7B | 8 | 1,440 | ~30 minutes |
+| Llama 2 13B | 6 | 1,080 | ~22 minutes |
+| Llama 2 70B | 3 | 540 | ~11 minutes |
 
 *Assuming 1 minute per benchmark*
 

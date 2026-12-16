@@ -191,7 +191,7 @@ The platform handles a complex test matrix with 9,000+ combinations per model ac
 
 | Dimension | Examples | Description |
 |-----------|----------|-------------|
-| **Models & Versions** | GPT-4, Claude, Llama 3.1 | Different versions of language models |
+| **Models & Versions** | Llama 3.1, Mistral, Qwen2.5 | Open-weight language models and their versions |
 | **Hardware Configs** | L4, A100-80GB, H100 | GPU types and counts (1, 2, 4, 8) |
 | **Frameworks** | vLLM, TGI, LMDeploy | Different inference engines |
 | **Quantization** | FP16, INT8, INT4 | Numerical precision levels |
@@ -205,7 +205,7 @@ The platform handles a complex test matrix with 9,000+ combinations per model ac
 - **Throughput**: 1,000-2,000 queries/hour
 - **Batch Processing**: Hours/days for 90,000+ configurations
 - **GPU Resource Allocation**: Dedicated full GPU per job (no resource sharing)
-- **Spot Instance Utilization**: 60-90% cost savings with automatic recovery
+- **Spot Instance Utilization**: Spot capacity with automatic recovery
 
 ## Security Architecture
 
@@ -288,7 +288,7 @@ graph LR
 
 ### Cost Optimization
 
-- **Spot Instances**: 60-90% cost savings on GPU workloads
+- **Spot Instances**: Lower-cost GPU capacity (providers advertise spot discounts of up to ~90% vs on-demand; not measured in this project)
 - **Resource Optimization**: Right-sized containers
 - **Efficient Caching**: Reduced database load
 - **Batch Processing**: Optimal resource utilization

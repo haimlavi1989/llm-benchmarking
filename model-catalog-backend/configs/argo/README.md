@@ -482,7 +482,7 @@ SELECT count(*) FROM pg_stat_activity WHERE datname = 'model_catalog';
 ```
 
 ### 3. **Use Spot Instances**
-Configure node pools with spot instances for 60-70% cost savings
+Configure node pools with spot instances to lower GPU cost (discounts vary by GPU type, region and time)
 
 ### 4. **Set Resource Limits**
 Prevent resource exhaustion:

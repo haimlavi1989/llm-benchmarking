@@ -182,8 +182,9 @@ class GPUMatcher:
         if not config.spot_available:
             return {"savings_percent": 0.0, "savings_per_hour": 0.0}
         
-        # Typical spot instance savings (60-90%)
-        spot_savings_percent = 0.75  # 75% average savings
+        # Assumed spot discount, not measured. Providers advertise up to ~90% off
+        # on-demand; real GPU spot prices vary by GPU type, region and time.
+        spot_savings_percent = 0.75
         spot_cost_per_hour = config.cost_per_hour_usd * (1 - spot_savings_percent)
         savings_per_hour = config.cost_per_hour_usd - spot_cost_per_hour
         

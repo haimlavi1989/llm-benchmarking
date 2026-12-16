@@ -26,7 +26,7 @@ Files:
 - ✅ Formula: (parameters × bytes_per_param) × 1.2 overhead
 - ✅ Support for all quantization types (fp32, fp16, int8, int4, awq, gptq)
 - ✅ GPU recommendation engine with cost optimization
-- ✅ Spot instance support (60-90% savings)
+- ✅ Spot instance support (assumed 75% discount, not measured)
 - ✅ Batch size estimation
 - ✅ Comprehensive test coverage
 
