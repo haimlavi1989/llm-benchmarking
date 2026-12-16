@@ -2,7 +2,7 @@
 
 ## Overview
 
-This directory contains Argo Workflow definitions for orchestrating large-scale LLM benchmarking across up to 2,880 test configurations per model.
+This directory contains Argo Workflow definitions for orchestrating large-scale LLM benchmarking across up to 1,980 test configurations per model version.
 
 **Key Features:**
 - 🗄️ Database-driven orchestration (no 1MB Argo limit)
@@ -18,7 +18,7 @@ This directory contains Argo Workflow definitions for orchestrating large-scale 
 ```mermaid
 graph TB
     A[Add New Model] --> B[Populate Matrix Script]
-    B --> C[benchmark_configs Table<br/>2,880 records]
+    B --> C[benchmark_configs Table<br/>up to 1,980 records]
     C --> D[Argo Workflow Triggered]
     D --> E[Worker Pool<br/>50-100 Parallel Pods]
     E --> F[Fetch Batch API]

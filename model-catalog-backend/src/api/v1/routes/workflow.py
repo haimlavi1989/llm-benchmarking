@@ -215,11 +215,11 @@ async def update_config_status(
     **Response:**
     ```json
     {
-      "total": 2880,
-      "pending": 540,
+      "total": 1980,
+      "pending": 371,
       "running": 100,
-      "completed": 2176,
-      "failed": 64,
+      "completed": 1496,
+      "failed": 13,
       "progress_pct": 75.56
     }
     ```

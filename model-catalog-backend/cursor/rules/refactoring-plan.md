@@ -4,7 +4,7 @@
 Documentation showed `benchmark_configs` table but code didn't implement it.
 Caused confusion - now implementing as documented.
 
-**Key Issue:** Matrix generation in Argo workflow creates 2,880 configs as JSON
+**Key Issue:** Matrix generation in the v1 Argo workflow creates 2,880 configs as JSON
 (~400KB step output), which grows toward Argo's output size limit with each new
 matrix dimension. Solution: Store matrix in database instead.
 

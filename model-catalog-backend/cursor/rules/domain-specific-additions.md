@@ -24,4 +24,4 @@ Add your specific domain rules here:
 - Resource Allocation: Deterministic VRAM calculation required to optimally match hardware (GPU count, GPU type) to model requirements (parameters, quantization)
 - Security Baseline: Enforce Pod Security Standards (restricted) in Kubernetes and implement NetworkPolicy for micro-segmentation (default deny-all)
 - Secrets Management: All credentials and keys must be managed through External Secrets Operator (or similar solution), not stored as regular Kubernetes Secrets
-- Benchmarking Coverage: Ensure Pipeline (Argo Workflows) generates and runs all 2,880 configurations per model (model, hardware, framework, quantization) required for comprehensive coverage
+- Benchmarking Coverage: Ensure Pipeline (Argo Workflows) generates and runs all configurations (up to 1,980 per model version: hardware, framework, workload, batch size, context length) required for comprehensive coverage

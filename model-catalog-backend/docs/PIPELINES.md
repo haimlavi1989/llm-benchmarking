@@ -2,7 +2,7 @@
 
 ## Overview
 
-The LLM Benchmarking Platform implements a comprehensive automation infrastructure using Argo Workflows in a Kubernetes environment. The platform handles thousands of test combinations across different hardware configurations, creating an accurate and up-to-date model catalog with 2,880 configurations per model.
+The LLM Benchmarking Platform implements a comprehensive automation infrastructure using Argo Workflows in a Kubernetes environment. The platform handles thousands of test combinations across different hardware configurations, creating an accurate and up-to-date model catalog with up to 1,980 configurations per model version.
 
 The benchmarking process is fully automated across all stages, from model validation and matrix generation to parallel execution and results collection, optimized for large-scale performance testing.
 
@@ -20,7 +20,7 @@ graph TB
     
     ValidateModel --> GenerateMatrix[Generate Test Matrix]
     
-    Note1[Matrix Dimensions:<br/>- GPU types: 4 L4,A100-40GB,A100-80GB,H100<br/>- GPU counts: 4 1,2,4,8<br/>- Frameworks: 3 vLLM,TGI,LMDeploy<br/>- Quantizations: 3 FP16,INT8,INT4<br/>- Workloads: 5<br/>- Batch sizes: 4 1,2,4,8<br/>Total: 2,880 combinations]
+    Note1[Matrix Dimensions per model version:<br/>- GPU configs the model fits on: up to 11 seeded<br/>- Frameworks: 3 vLLM,TGI,LMDeploy<br/>- Workloads: 5<br/>- Batch sizes: 4 1,2,4,8<br/>- Context lengths: 3 1K,2K,4K<br/>Total: up to 1,980 combinations]
     
     GenerateMatrix --> SplitBatches[Split into Batches<br/>100 configs per batch]
     
@@ -29,7 +29,7 @@ graph TB
     ParallelExecution --> Batch1[Batch 1<br/>Configs 1-100]
     ParallelExecution --> Batch2[Batch 2<br/>Configs 101-200]
     ParallelExecution --> Batch3[Batch 3<br/>Configs 201-300]
-    ParallelExecution --> BatchN[Batch 29<br/>Configs 2,801-2,880]
+    ParallelExecution --> BatchN[Batch 20<br/>Configs 1,901-1,980]
     
     subgraph "Single Benchmark Job Execution"
         Batch1 --> AllocateGPU[Allocate GPU Resources<br/>Check Spot Availability]
@@ -271,7 +271,7 @@ graph TB
 
 ## Configuration Generation
 
-### 2,880 Configuration Matrix
+### Configuration Matrix (up to 1,980 per model version)
 
 ```mermaid
 graph TB

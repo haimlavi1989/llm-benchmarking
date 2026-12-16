@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-The LLM Benchmarking Platform is a comprehensive system designed for large-scale AI model performance testing and cataloging. The platform addresses the central challenge of handling thousands of different test configurations to create an accurate and up-to-date model catalog with 2,880 configurations per model.
+The LLM Benchmarking Platform is a comprehensive system designed for large-scale AI model performance testing and cataloging. The platform addresses the central challenge of handling thousands of different test configurations to create an accurate and up-to-date model catalog with up to 1,980 configurations per model version.
 
 ## Key Objectives
 
@@ -14,7 +14,7 @@ The LLM Benchmarking Platform is a comprehensive system designed for large-scale
 
 ## Benchmarking Complexity
 
-### Test Matrix Dimensions (2,880 combinations per model)
+### Test Matrix Dimensions (up to 1,980 combinations per model version)
 
 | Dimension             | Examples                         | Description                           |
 |-----------------------|----------------------------------|---------------------------------------|
@@ -39,13 +39,13 @@ The LLM Benchmarking Platform is a comprehensive system designed for large-scale
 - **UI Filtering Response**: < 500ms
 - **Cache Hit Ratio**: > 80%
 - **Throughput**: 1,000-2,000 queries/hour
-- **Batch Processing**: Hours/days for 2,880 configurations
+- **Batch Processing**: Hours/days for up to 1,980 configurations
 - **Spot Instance Utilization**: Prefer spot capacity where available
 
 ## Pipeline Stages
 
 1. **Trigger and Model Validation** - Process initiation and model availability check
-2. **Matrix Generation** - Building the complete test matrix of 2,880 configurations
+2. **Matrix Generation** - Building the complete test matrix (up to 1,980 configurations per model version)
 3. **Splitting and Parallel Execution** - Division into batches (100 configs per batch)
 4. **GPU Resource Allocation** - Dedicated allocation of full GPU to each job
 5. **Benchmark Execution** - Model loading, inference engine initialization, warmup runs
@@ -68,7 +68,7 @@ The LLM Benchmarking Platform is a comprehensive system designed for large-scale
 - **MODEL_VERSIONS**: Specific quantizations (FP16, INT8, INT4) and formats
 - **HARDWARE_CONFIGS**: GPU configurations (L4, A100-80GB, H100) with pricing
 - **INFERENCE_FRAMEWORKS**: vLLM, TGI, LMDeploy framework capabilities
-- **BENCHMARK_RESULTS**: Time-series performance data from 2,880 test combinations per model
+- **BENCHMARK_RESULTS**: Time-series performance data from up to 1,980 test combinations per model version
 - **USE_CASE_TAXONOMY**: Standardized use case categorization
 
 ### Performance Optimization

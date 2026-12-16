@@ -132,7 +132,8 @@ spec:
       - name: quantization
     script:
       image: python:3.11-slim
-      # Generates 4*4*3*3*5*4 = 2,880 configs per model
+      # v1 only (replaced by benchmark-workflow-v2.yaml + populate_matrix.py):
+      # generates 4*4*3*3*5*4 = 2,880 configs per model
       
       command: [python]
       source: |
