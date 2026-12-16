@@ -2,7 +2,7 @@
 
 ## High-Level System Design
 
-The LLM Benchmarking Platform is a comprehensive system designed for large-scale AI model performance testing and cataloging. The platform handles thousands of test combinations across different hardware configurations, creating an accurate and up-to-date model catalog with 9,000+ configurations per model.
+The LLM Benchmarking Platform is a comprehensive system designed for large-scale AI model performance testing and cataloging. The platform handles thousands of test combinations across different hardware configurations, creating an accurate and up-to-date model catalog with 2,880 configurations per model.
 
 The system follows a cloud-native microservices architecture with clear separation of concerns and horizontal scalability, optimized for handling the complex benchmarking matrix across multiple dimensions.
 
@@ -185,7 +185,7 @@ sequenceDiagram
 
 ### Benchmarking Complexity and Test Matrix
 
-The platform handles a complex test matrix with 9,000+ combinations per model across multiple dimensions:
+The platform handles a complex test matrix with 2,880 combinations per model across multiple dimensions:
 
 ### Test Matrix Dimensions
 

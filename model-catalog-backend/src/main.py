@@ -11,7 +11,7 @@ from src.api.middleware.metrics import setup_metrics
 # Create FastAPI application
 app = FastAPI(
     title=settings.APP_NAME,
-    description="A comprehensive backend service for large-scale AI model performance testing and cataloging with 9,000+ configurations per model",
+    description="A comprehensive backend service for large-scale AI model performance testing and cataloging with 2,880 configurations per model",
     version=settings.VERSION,
     docs_url="/docs",
     redoc_url="/redoc",
