@@ -137,14 +137,14 @@ erDiagram
 
 ### Entity Relationships
 
-The database schema is designed around the core entities that support the LLM benchmarking platform with large-scale performance testing across 2,880 configurations per model:
+The database schema is designed around the core entities that support the LLM benchmarking platform with large-scale performance testing across up to 1,980 configurations per model version:
 
 #### **Core Entities**
 - **MODELS**: Base model information (open-weight models such as Llama 3.1, Mistral, Qwen2.5)
 - **MODEL_VERSIONS**: Specific quantizations (FP16, INT8, INT4) and formats
 - **HARDWARE_CONFIGS**: GPU configurations (L4, A100-80GB, H100) with pricing
 - **INFERENCE_FRAMEWORKS**: vLLM, TGI, LMDeploy framework capabilities
-- **BENCHMARK_RESULTS**: Time-series performance data from 2,880 test combinations per model
+- **BENCHMARK_RESULTS**: Time-series performance data from up to 1,980 test combinations per model version
 - **USE_CASE_TAXONOMY**: Standardized use case categorization
 
 #### **Performance Optimization Entities**
@@ -450,10 +450,10 @@ WHERE status = 'running' AND started_at < NOW() - INTERVAL '2 hours';
 
 #### Database Impact
 
-- **Inserts:** Bulk insert 2,880 configs once per model (~100ms)
+- **Inserts:** Bulk insert up to 1,980 configs once per model version (~100ms)
 - **Queries:** Indexed status lookups (<5ms)
 - **Updates:** Atomic status updates via primary key (<2ms)
-- **Storage:** ~500 bytes per config = ~1.4MB per 2,880 configs
+- **Storage:** ~500 bytes per config = ~1MB per 1,980 configs
 
 #### Scaling Considerations
 
