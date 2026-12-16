@@ -18,14 +18,14 @@ def main():
     print("=" * 80)
     print()
     
-    # Create realistic benchmark data for LLM models
+    # Illustrative benchmark data for open-weight LLMs (not measured results)
     data = pd.DataFrame({
-        'model': ['Llama-3.1-7B', 'GPT-3.5-Turbo', 'Mistral-7B-v0.3', 'Claude-2', 'Qwen2.5-7B'],
+        'model': ['Llama-3.1-8B', 'Gemma-2-9B', 'Mistral-7B-v0.3', 'Qwen2.5-14B', 'Qwen2.5-7B'],
         'accuracy': [0.82, 0.88, 0.85, 0.90, 0.87],
         'ttft_p90_ms': [120, 180, 100, 200, 110],      # Time to first token (lower better)
         'throughput': [450, 380, 500, 350, 470],       # tokens/sec (higher better)
         'cost_per_hour': [8, 15, 7, 18, 9],            # USD (lower better)
-        'vram_gb': [14, 16, 13, 20, 15]                # VRAM required (lower better for cost)
+        'vram_gb': [16, 18, 14, 28, 15]                # VRAM required (lower better for cost)
     })
     
     print("📊 Input Data:")

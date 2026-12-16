@@ -35,7 +35,7 @@ graph TB
         Batch1 --> AllocateGPU[Allocate GPU Resources<br/>Check Spot Availability]
         
         AllocateGPU --> SpotCheck{Spot<br/>Available?}
-        SpotCheck -->|Yes| UseSpot[Use Spot Instance<br/>60-90% cost savings]
+        SpotCheck -->|Yes| UseSpot[Use Spot Instance<br/>Lower cost, may be interrupted]
         SpotCheck -->|No| UseOnDemand[Use On-Demand<br/>Guaranteed availability]
         
         UseSpot --> SetupEnv[Setup Environment]

@@ -18,7 +18,7 @@ def mock_model():
     """Create a mock Model instance."""
     model = MagicMock(spec=Model)
     model.id = uuid4()
-    model.name = "Llama-3.1-7B"
+    model.name = "Llama-2-7B"
     model.architecture = "llama"
     model.parameters = 7_000_000_000
     model.tags = ["chat", "open-source"]

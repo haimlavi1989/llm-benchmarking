@@ -8,7 +8,7 @@ The LLM Benchmarking Platform addresses the central challenge of handling thousa
 
 - **Large-scale Performance Testing**: Comprehensive benchmarking across multiple dimensions
 - **Accurate Model Catalog**: Up-to-date performance data for informed decision making
-- **Cost Optimization**: 60-90% savings through spot instance utilization
+- **Cost Optimization**: Spot instance support (providers advertise spot discounts of up to ~90% vs on-demand; not measured in this project)
 - **Multi-Criteria Optimization**: TOPSIS and Pareto algorithms for model selection
 - **Real-time Recommendations**: Sub-100ms API responses with intelligent caching
 
@@ -51,7 +51,7 @@ The platform handles a complex test matrix with 9,000+ combinations per model ac
 
 | Dimension | Examples | Description |
 |-----------|----------|-------------|
-| **Models & Versions** | GPT-4, Claude, Llama 3.1 | Different versions of language models |
+| **Models & Versions** | Llama 3.1, Mistral, Qwen2.5 | Open-weight language models and their versions |
 | **Hardware Configs** | L4, A100-80GB, H100 | GPU types and counts (1, 2, 4, 8) |
 | **Frameworks** | vLLM, TGI, LMDeploy | Different inference engines |
 | **Quantization** | FP16, INT8, INT4 | Numerical precision levels |
@@ -63,7 +63,7 @@ The platform handles a complex test matrix with 9,000+ combinations per model ac
 - **Multi-Framework Support**: vLLM, TGI, LMDeploy inference engines
 - **Hardware Diversity**: L4, A100-80GB, H100 GPU configurations
 - **Quantization Support**: FP16, INT8, INT4 precision levels
-- **Spot Instance Optimization**: 60-90% cost savings
+- **Spot Instance Optimization**: Spot capacity with checkpoint/resume
 - **Real-time Recommendations**: Sub-100ms API responses
 - **Comprehensive Metrics**: TTFT, TPOT, throughput, accuracy tracking
 - **Automated Pipeline**: Argo Workflows with checkpoint/resume
@@ -142,7 +142,7 @@ The infrastructure is built on a Kubernetes cluster with GPU scheduling support:
 
 - **NVIDIA GPU Operator** - GPU resource management and exposure to pods
 - **Device Plugin** - Enables GPU access for workloads
-- **Spot Instance Management** - 60-90% cost savings with automatic recovery
+- **Spot Instance Management** - Spot capacity with automatic recovery
 - **Checkpoint/Resume** - Fault tolerance for spot instance interruptions
 - **Monitoring Stack** - Prometheus, Grafana, and DCGM exporter for comprehensive observability
 
@@ -226,7 +226,7 @@ This project follows clean architecture principles with clear separation of conc
 ### Key Features
 
 - **Performance Optimized**: P95 API latency <100ms, Redis cache hit ratio >80%
-- **Spot Instance Ready**: Built-in checkpoint/resume for 60-90% cost savings
+- **Spot Instance Ready**: Built-in checkpoint/resume for spot interruptions
 - **Multi-Criteria Optimization**: TOPSIS and Pareto algorithms for model selection
 - **Kubernetes Native**: Full K8s deployment with namespace isolation
 - **Observability**: Prometheus/Grafana monitoring with distributed tracing

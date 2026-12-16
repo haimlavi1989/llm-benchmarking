@@ -179,7 +179,7 @@ sequenceDiagram
 - **Graceful Shutdown**: 2-minute warning window
 - **State Persistence**: Checkpoint critical data
 - **Automatic Recovery**: Resume on new spot instances
-- **Cost Optimization**: 60-90% savings with minimal disruption
+- **Cost Optimization**: Lower GPU cost than on-demand, with minimal disruption
 
 ## Monitoring & Observability
 

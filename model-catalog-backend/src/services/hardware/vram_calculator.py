@@ -34,7 +34,9 @@ QUANTIZATION_BITS: Dict[str, float] = {
     'gptq': 0.5,   # GPTQ quantization ≈ 4-bit
 }
 
-# Memory overhead factor (20% for KV cache, activations, etc.)
+# Memory overhead factor: a rough rule of thumb for runtime overhead.
+# KV cache is NOT modeled here; it grows with context length and concurrency
+# and can exceed the weights' size at long contexts or high batch sizes.
 OVERHEAD_FACTOR = 1.2
 
 
@@ -82,9 +84,9 @@ def calculate_vram_requirement(
     bytes_per_param = QUANTIZATION_BITS[quantization]
     
     # Base model memory in GB
-    model_memory_gb = (parameters * bytes_per_param) / (1024**3)
+    model_memory_gb = (parameters * bytes_per_param) / 1e9  # decimal GB, as in docs and tests
     
-    # Apply overhead factor (KV cache, activations, etc.)
+    # Apply rough overhead factor (does not account for KV cache size)
     total_vram_gb = model_memory_gb * OVERHEAD_FACTOR
     
     # Additional memory for larger batch sizes
@@ -104,7 +106,7 @@ def recommend_gpu_config(
     
     Args:
         vram_needed: Required VRAM in GB
-        prefer_spot: Prefer spot instances (60-90% cost savings)
+        prefer_spot: Prefer spot instances (applies an assumed 75% discount)
         max_cost_per_hour: Maximum cost per hour in USD (optional)
     
     Returns:
@@ -145,7 +147,7 @@ def recommend_gpu_config(
             if total_vram >= vram_needed:
                 cost = gpu['cost_per_hour'] * count
                 
-                # Apply spot instance discount (75% average)
+                # Apply assumed spot discount (75%, not measured; real prices vary)
                 if gpu['spot_available'] and prefer_spot:
                     cost *= 0.25  # 75% discount
                 

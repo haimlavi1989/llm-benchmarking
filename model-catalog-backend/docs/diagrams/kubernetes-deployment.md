@@ -228,9 +228,9 @@ graph TB
     end
     
     subgraph "GPU Node Pool"
-        GPUNode1[GPU Node 1<br/>8× A100-80GB<br/>Spot Instance - 70% savings]
-        GPUNode2[GPU Node 2<br/>8× H100-80GB<br/>Spot Instance - 80% savings]
-        GPUNode3[GPU Node 3<br/>4× L4-24GB<br/>Spot Instance - 60% savings]
+        GPUNode1[GPU Node 1<br/>8× A100-80GB<br/>Spot Instance]
+        GPUNode2[GPU Node 2<br/>8× H100-80GB<br/>Spot Instance]
+        GPUNode3[GPU Node 3<br/>4× L4-24GB<br/>Spot Instance]
     end
     
     subgraph "Resource Distribution"
@@ -321,5 +321,5 @@ sequenceDiagram
     Checkpoint->>Argo: Resume Workflows
     Argo->>NewNode: Continue Benchmarks
     
-    Note over CA: Cost Savings: 60-90%
+    Note over CA: Spot capacity lowers GPU cost
 ```

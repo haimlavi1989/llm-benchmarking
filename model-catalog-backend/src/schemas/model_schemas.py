@@ -41,10 +41,10 @@ class ModelCreateRequest(ModelBase):
     model_config = ConfigDict(
         json_schema_extra={
             "example": {
-                "name": "Llama-3.1-7B",
+                "name": "Llama-2-7B",
                 "architecture": "llama",
                 "parameters": 7_000_000_000,
-                "base_model": "Llama-3",
+                "base_model": "Llama-2",
                 "tags": ["chat", "instruction-following", "open-source"]
             }
         }
@@ -69,7 +69,7 @@ class ModelVersionCreateRequest(ModelVersionBase):
                 "quantization": "fp16",
                 "quantization_bits": 16,
                 "format": "safetensors",
-                "artifact_uri": "s3://models/llama-3.1-7b-fp16",
+                "artifact_uri": "s3://models/llama-2-7b-fp16",
                 "vram_requirement_gb": 16.8
             }
         }
@@ -146,7 +146,7 @@ class ModelListResponse(BaseModel):
                 "items": [
                     {
                         "id": "123e4567-e89b-12d3-a456-426614174000",
-                        "name": "Llama-3.1-7B",
+                        "name": "Llama-2-7B",
                         "architecture": "llama",
                         "parameters": 7000000000,
                         "tags": ["chat", "open-source"],

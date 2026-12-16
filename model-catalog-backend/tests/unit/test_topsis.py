@@ -151,7 +151,7 @@ class TestTOPSIS:
     def test_realistic_model_selection(self):
         """Test with realistic LLM model selection scenario."""
         data = pd.DataFrame({
-            'model': ['Llama-7B', 'GPT-3.5', 'Mistral-7B', 'Claude-2'],
+            'model': ['Llama-7B', 'Gemma-2-9B', 'Mistral-7B', 'Qwen2.5-14B'],
             'accuracy': [0.82, 0.88, 0.85, 0.90],
             'ttft_p90_ms': [120, 180, 100, 200],  # Time to first token (lower better)
             'throughput': [450, 380, 500, 350],    # tokens/sec (higher better)
@@ -178,8 +178,8 @@ class TestTOPSIS:
         # Mistral-7B should rank high: good accuracy, low latency, high throughput, low cost
         assert result_sorted.iloc[0]['model'] in ['Mistral-7B', 'Llama-7B']
         
-        # Claude-2 should rank lower: high accuracy but expensive and slow
-        assert result_sorted.iloc[-1]['model'] == 'Claude-2'
+        # Qwen2.5-14B should rank lower: high accuracy but expensive and slow
+        assert result_sorted.iloc[-1]['model'] == 'Qwen2.5-14B'
     
     def test_overlapping_criteria_error(self):
         """Test error when criteria is both benefit and cost."""

@@ -209,7 +209,7 @@ graph TB
     end
     
     subgraph "Cost Optimization"
-        SpotCost[Spot Instance Cost<br/>60-90% savings]
+        SpotCost[Spot Instance Cost<br/>Discounted vs on-demand]
         ReservedCost[Reserved Instance Cost<br/>Predictable pricing]
         TotalCost[Total Cost of Ownership<br/>TCO calculation]
     end
